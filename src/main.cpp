@@ -7,9 +7,20 @@
 using namespace geode::prelude;
 
 std::string buildTelegramUrl(const std::string& token, const std::string& method) {
-    std::string base = "https://";
-    base += "api.";
-    base += "telegram.org";
+    auto customDomain = Mod::get()->getSettingValue<std::string>("proxy");
+    std::string base;
+
+    if (!customDomain.empty()) {
+        base = customDomain;
+        if (base.back() == '/') {
+            base.pop_back();
+        }
+    } else {
+        base = "https://";
+        base += "api.";
+        base += "telegram.org";
+    }
+
     base += "/";
     base += "bot";
     base += token;
@@ -61,11 +72,6 @@ void sendTextToTelegram(const std::string& token, const std::string& chatId, con
     payload["parse_mode"] = "HTML";
 
     web::WebRequest req;
-    auto proxyUrl = Mod::get()->getSettingValue<std::string>("proxy");
-    if (!proxyUrl.empty()) {
-        req.proxy(proxyUrl);
-    }
-
     req.header("Content-Type", "application/json");
     req.bodyJSON(payload);
     req.timeout(asp::Duration::fromSecs(15));
@@ -110,11 +116,6 @@ void sendPhotoToTelegram(const std::string& token, const std::string& chatId, co
     appendStr("\r\n--" + boundary + "--\r\n");
 
     web::WebRequest req;
-    auto proxyUrl = Mod::get()->getSettingValue<std::string>("proxy");
-    if (!proxyUrl.empty()) {
-        req.proxy(proxyUrl);
-    }
-
     req.header("Content-Type", "multipart/form-data; boundary=" + boundary);
     req.body(std::move(body));
     req.timeout(asp::Duration::fromSecs(25));
