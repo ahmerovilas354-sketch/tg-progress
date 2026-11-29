@@ -6,6 +6,18 @@
 
 using namespace geode::prelude;
 
+std::string buildTelegramUrl(const std::string& token, const std::string& method) {
+    std::string base = "https://";
+    base += "api.";
+    base += "telegram.org";
+    base += "/";
+    base += "bot";
+    base += token;
+    base += "/";
+    base += method;
+    return base;
+}
+
 std::vector<uint8_t> captureScreenPNG() {
     auto director = CCDirector::sharedDirector();
     auto winSize = director->getWinSize();
@@ -41,7 +53,7 @@ std::vector<uint8_t> captureScreenPNG() {
 }
 
 void sendTextToTelegram(const std::string& token, const std::string& chatId, const std::string& messageText) {
-    std::string url = fmt::format("https://telegram.org{}/sendMessage", token);
+    std::string url = buildTelegramUrl(token, "sendMessage");
 
     matjson::Value payload = matjson::Value::object();
     payload["chat_id"] = chatId;
@@ -69,7 +81,7 @@ void sendPhotoToTelegram(const std::string& token, const std::string& chatId, co
         return;
     }
 
-    std::string url = fmt::format("https://telegram.org{}/sendPhoto", token);
+    std::string url = buildTelegramUrl(token, "sendPhoto");
     std::string boundary = "----GeodeTGProgressBoundary987654321";
 
     std::vector<uint8_t> body;
