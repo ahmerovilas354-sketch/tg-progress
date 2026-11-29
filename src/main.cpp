@@ -122,6 +122,7 @@ void sendPhotoToTelegram(const std::string& token, const std::string& chatId, co
 class $modify(TGPlayLayer, PlayLayer) {
     struct Fields {
         int lastBestPercent = 0;
+        int startPercent = 0;
         bool sentThisAttempt = false;
     };
 
@@ -130,6 +131,7 @@ class $modify(TGPlayLayer, PlayLayer) {
             return false;
         }
         m_fields->lastBestPercent = level->m_normalPercent.value();
+        m_fields->startPercent = 0;
         m_fields->sentThisAttempt = false;
         return true;
     }
@@ -137,6 +139,7 @@ class $modify(TGPlayLayer, PlayLayer) {
     void resetLevel() {
         PlayLayer::resetLevel();
         m_fields->sentThisAttempt = false;
+        m_fields->startPercent = this->getCurrentPercentInt();
     }
 
     void checkAndSendProgress(int percent, bool isComplete) {
@@ -153,11 +156,17 @@ class $modify(TGPlayLayer, PlayLayer) {
         int minPercent = Mod::get()->getSettingValue<int64_t>("min-percent");
         bool onlyNewBest = Mod::get()->getSettingValue<bool>("only-new-best");
 
-        if (percent < minPercent) return;
-        if (onlyNewBest && percent <= m_fields->lastBestPercent) return;
+        int startPct = m_fields->startPercent;
+        bool isStartPosRun = (startPct > 0);
+        int runLength = isStartPosRun ? (percent - startPct) : percent;
 
-        if (percent > m_fields->lastBestPercent) {
-            m_fields->lastBestPercent = percent;
+        if (runLength < minPercent) return;
+
+        if (!isStartPosRun) {
+            if (onlyNewBest && percent <= m_fields->lastBestPercent) return;
+            if (percent > m_fields->lastBestPercent) {
+                m_fields->lastBestPercent = percent;
+            }
         }
 
         m_fields->sentThisAttempt = true;
@@ -166,13 +175,23 @@ class $modify(TGPlayLayer, PlayLayer) {
         std::string creator = m_level->m_creatorName.empty() ? "RobTop" : m_level->m_creatorName;
         int attempts = m_attempts;
 
-        std::string status = isComplete ? "🏆 <b>УРОВЕНЬ ПРОЙДЕН!</b>" : "💀 <b>Новый прогресс!</b>";
+        std::string status;
+        std::string progressText;
+
+        if (isStartPosRun) {
+            status = isComplete ? "🎯 <b>РАН ДО КОНЦА (StartPos)!</b>" : "⚡ <b>Новый ран (StartPos)!</b>";
+            progressText = fmt::format("{}-{}% (+{}%)", startPct, percent, runLength);
+        } else {
+            status = isComplete ? "🏆 <b>УРОВЕНЬ ПРОЙДЕН!</b>" : "💀 <b>Новый прогресс!</b>";
+            progressText = fmt::format("{}%", percent);
+        }
+
         std::string msg = fmt::format(
             "{}\n\n"
             "🎮 <b>Уровень:</b> {} (by {})\n"
-            "📊 <b>Прогресс:</b> {}%\n"
+            "📊 <b>Прогресс:</b> {}\n"
             "🔄 <b>Попытка:</b> {}",
-            status, levelName, creator, percent, attempts
+            status, levelName, creator, progressText, attempts
         );
 
         if (Mod::get()->getSettingValue<bool>("send-screenshot")) {
