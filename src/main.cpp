@@ -23,7 +23,7 @@ void sendToTelegram(const std::string& messageText) {
     web::WebRequest req;
     req.header("Content-Type", "application/json");
     req.bodyJSON(payload);
-    req.timeout(std::chrono::seconds(10));
+    req.timeout(asp::Duration::fromSecs(10));
 
     async::spawn(
         req.post(url),
@@ -41,8 +41,8 @@ class $modify(TGPlayLayer, PlayLayer) {
         bool sentThisAttempt = false;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) {
             return false;
         }
         m_fields->lastBestPercent = level->m_normalPercent.value();
