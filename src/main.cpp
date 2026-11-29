@@ -34,7 +34,6 @@ std::vector<uint8_t> captureScreenPNG() {
         if (res.isOk()) {
             pngData = std::move(res.unwrap());
         }
-        (void)file::removeFile(tempPath);
     }
 
     image->release();
