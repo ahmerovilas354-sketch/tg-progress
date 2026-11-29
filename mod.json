@@ -1,0 +1,48 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "ilyasz.tg-progress",
+	"name": "TG Progress",
+	"version": "v1.0.0",
+	"developer": "IlyasZ",
+	"description": "Отправляет прогресс на уровнях в Telegram",
+	"settings": {
+		"bot-token": {
+			"type": "string",
+			"name": "Telegram Bot Token",
+			"description": "Токен от @BotFather",
+			"default": ""
+		},
+		"chat-id": {
+			"type": "string",
+			"name": "Telegram Chat ID",
+			"description": "Твой ID или ID канала/группы",
+			"default": ""
+		},
+		"min-percent": {
+			"type": "int",
+			"name": "Минимальный процент",
+			"description": "От скольки процентов отправлять уведомление",
+			"default": 50,
+			"min": 1,
+			"max": 100
+		},
+		"only-new-best": {
+			"type": "bool",
+			"name": "Только новые рекорды",
+			"description": "Отправлять только если побит прошлый лучший процент",
+			"default": false
+		},
+		"ignore-practice": {
+			"type": "bool",
+			"name": "Игнорировать Practice Mode",
+			"description": "Не отправлять прогрессы из режима практики",
+			"default": true
+		}
+	}
+}
