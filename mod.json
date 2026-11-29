@@ -8,40 +8,46 @@
 	},
 	"id": "ilyasz.tg-progress",
 	"name": "TG Progress",
-	"version": "v1.0.0",
+	"version": "v1.1.0",
 	"developer": "IlyasZ",
-	"description": "Отправляет прогресс на уровнях в Telegram",
+	"description": "Sends level progress and death screenshots to Telegram",
 	"settings": {
 		"bot-token": {
 			"type": "string",
 			"name": "Telegram Bot Token",
-			"description": "Токен от @BotFather",
+			"description": "Token from @BotFather",
 			"default": ""
 		},
 		"chat-id": {
 			"type": "string",
 			"name": "Telegram Chat ID",
-			"description": "Твой ID или ID канала/группы",
+			"description": "Your ID or channel username (@IlyasZtgc)",
 			"default": ""
 		},
 		"min-percent": {
 			"type": "int",
-			"name": "Минимальный процент",
-			"description": "От скольки процентов отправлять уведомление",
+			"name": "Minimum Percent",
+			"description": "Minimum percent required to send notification",
 			"default": 50,
 			"min": 1,
 			"max": 100
 		},
+		"send-screenshot": {
+			"type": "bool",
+			"name": "Send Screenshot",
+			"description": "Attach a screenshot of the death or completion",
+			"default": true
+		},
 		"only-new-best": {
 			"type": "bool",
-			"name": "Только новые рекорды",
-			"description": "Отправлять только если побит прошлый лучший процент",
+			"name": "Only New Best",
+			"description": "Send only when you beat your previous best percent",
 			"default": false
 		},
 		"ignore-practice": {
 			"type": "bool",
-			"name": "Игнорировать Practice Mode",
-			"description": "Не отправлять прогрессы из режима практики",
+			"name": "Ignore Practice Mode",
+			"description": "Do not send progress while in Practice Mode",
 			"default": true
 		}
 	}
