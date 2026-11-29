@@ -24,6 +24,12 @@
 			"description": "Your ID or channel username (@IlyasZtgc)",
 			"default": ""
 		},
+		"proxy": {
+			"type": "string",
+			"name": "Proxy URL (Optional)",
+			"description": "http://127.0.0.1:10809 or socks5://127.0.0.1:10808",
+			"default": ""
+		},
 		"min-percent": {
 			"type": "int",
 			"name": "Minimum Percent",
